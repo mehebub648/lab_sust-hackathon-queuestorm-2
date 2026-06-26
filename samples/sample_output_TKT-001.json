@@ -1,0 +1,17 @@
+{
+  "ticket_id": "TKT-001",
+  "relevant_transaction_id": "TXN-9101",
+  "evidence_verdict": "consistent",
+  "case_type": "wrong_transfer",
+  "severity": "high",
+  "department": "dispute_resolution",
+  "agent_summary": "Customer reports sending money to the wrong recipient; (transaction TXN-9101) matches the reported amount.",
+  "recommended_next_action": "Verify (transaction TXN-9101), raise a recall/hold request if eligible, and route to dispute resolution for recipient outreach.",
+  "customer_reply": "Thank you for reaching out. We have noted your report about (transaction TXN-9101) and our dispute resolution team will review it through official channels. Please never share your PIN or OTP with anyone.",
+  "human_review_required": true,
+  "confidence": 0.9,
+  "reason_codes": [
+    "wrong_transfer",
+    "consistent"
+  ]
+}

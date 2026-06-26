@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://queuestorm.example/request.schema.json",
+  "title": "AnalyzeTicketRequest",
+  "type": "object",
+  "required": ["ticket_id", "complaint"],
+  "additionalProperties": true,
+  "properties": {
+    "ticket_id": { "type": "string", "minLength": 1 },
+    "complaint": { "type": "string" },
+    "language": { "type": "string", "enum": ["en", "bn", "mixed"] },
+    "channel": {
+      "type": "string",
+      "enum": ["in_app_chat", "call_center", "email", "merchant_portal", "field_agent"]
+    },
+    "user_type": { "type": "string", "enum": ["customer", "merchant", "agent", "unknown"] },
+    "campaign_context": { "type": "string" },
+    "transaction_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["transaction_id", "type", "amount", "status"],
+        "properties": {
+          "transaction_id": { "type": "string" },
+          "timestamp": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["transfer", "payment", "cash_in", "cash_out", "settlement", "refund"]
+          },
+          "amount": { "type": "number" },
+          "counterparty": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["completed", "failed", "pending", "reversed"]
+          }
+        }
+      }
+    },
+    "metadata": { "type": "object" }
+  }
+}

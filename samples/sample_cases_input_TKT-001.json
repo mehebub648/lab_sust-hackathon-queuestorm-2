@@ -1,0 +1,12 @@
+{
+  "ticket_id": "TKT-001",
+  "complaint": "I sent 5000 taka to a wrong number by mistake this afternoon. Please help me get it back.",
+  "language": "en",
+  "channel": "in_app_chat",
+  "user_type": "customer",
+  "campaign_context": "boishakh_bonanza_day_1",
+  "transaction_history": [
+    { "transaction_id": "TXN-9100", "timestamp": "2026-04-14T09:01:00Z", "type": "payment", "amount": 350, "counterparty": "GRAMEEN-BILL", "status": "completed" },
+    { "transaction_id": "TXN-9101", "timestamp": "2026-04-14T14:08:22Z", "type": "transfer", "amount": 5000, "counterparty": "+8801719876543", "status": "completed" }
+  ]
+}

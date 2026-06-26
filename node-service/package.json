@@ -1,0 +1,19 @@
+{
+  "name": "queuestorm-investigator-node",
+  "version": "1.0.0",
+  "description": "QueueStorm Investigator — rules-first support copilot (Node + Express).",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "license": "MIT"
+}

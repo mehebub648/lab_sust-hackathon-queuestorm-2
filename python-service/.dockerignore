@@ -1,0 +1,15 @@
+__pycache__
+*.pyc
+.env
+tests
+.git
+.pytest_cache
+Dockerfile
+.dockerignore
+.venv
+venv
+*.egg-info
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
