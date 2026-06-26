@@ -1,0 +1,49 @@
+openapi: 3.0.3
+info:
+  title: QueueStorm Investigator API
+  version: "1.0.0"
+  description: >
+    Internal copilot for human support agents at a digital finance platform.
+    For one ticket at a time it reconciles a customer complaint against recent
+    transaction history, classifies the case, assigns severity/department,
+    drafts a safe customer reply, and flags whether human review is required.
+servers:
+  - url: http://0.0.0.0:8000
+paths:
+  /health:
+    get:
+      summary: Liveness/readiness probe
+      responses:
+        "200":
+          description: Service ready
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /analyze-ticket:
+    post:
+      summary: Analyze a single support ticket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "./request.schema.json"
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "./response.schema.json"
+        "400":
+          description: Malformed input (invalid JSON or missing required fields)
+        "422":
+          description: Schema valid but semantically invalid (e.g. empty complaint)
+        "500":
+          description: Internal error (non-sensitive message)
